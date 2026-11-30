@@ -1,34 +1,29 @@
+export type ContactDetailType = "phone" | "email" | "address";
+
 export type ContactDetail = {
-  label: string;
+  type: ContactDetailType;
   value: string;
   href?: string;
 };
 
 export const contactSectionContent = {
-  title: "Contact Information",
-  subtitle: "Let us know you a bit.",
+  badge: "Franchise-readiness call",
+  heading: "Find out in 30 minutes if your concept is ready to franchise.",
+  description: "Tell us about your restaurant. We'll tell you honestly what's in place, what's missing, and what it takes.",
   details: [
-    {
-      label: "Phone",
-      value: "313-960-0888",
-      href: "tel:+13139600888",
-    },
-    {
-      label: "Email",
-      value: "info@prorcs.com",
-      href: "mailto:info@prorcs.com",
-    },
-    {
-      label: "Address",
-      value: "330 Town Center Dr, Suite 535, Dearborn, MI 48126",
-    },
+    { type: "phone", value: "313-960-0888", href: "tel:+13139600888" },
+    { type: "email", value: "info@prorcs.com", href: "mailto:info@prorcs.com" },
+    { type: "address", value: "330 Town Center Dr, Suite 535, Dearborn, MI 48126" },
   ] satisfies ContactDetail[],
   form: {
-    firstName: { label: "First Name", placeholder: "John" },
-    lastName: { label: "Last Name", placeholder: "Doe" },
-    email: { label: "Email", placeholder: "john@example.com" },
-    phone: { label: "Phone Number", placeholder: "+1 012 3456 789" },
-    message: { label: "Message", placeholder: "Write your message.." },
-    submit: "Send Message",
+    fullName: "Full name",
+    brand: "Restaurant / brand",
+    email: "Email",
+    phone: "Phone",
+    locations: { label: "Locations today", options: ["1", "2–3", "4–10", "11–25", "25+"] },
+    market: { label: "Where do you want to grow?", options: ["United States", "Canada", "GCC", "Multiple markets"] },
+    message: "What are you trying to solve?",
+    submit: "Book my readiness call",
+    submitting: "Sending…",
   },
 };

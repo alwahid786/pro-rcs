@@ -1,4 +1,3 @@
 export { default as HowItWorksSection } from "./HowItWorksSection";
-export { default as HowItWorksStepCard } from "./HowItWorksStepCard";
-export { default as HowItWorksFeatureCard } from "./HowItWorksFeatureCard";
-export { howItWorksContent, type HowItWorksStep, type HowItWorksFeature } from "./data";
+export { default as HowItWorksStep } from "./HowItWorksStep";
+export { howItWorksContent, type HowItWorksStepContent } from "./data";

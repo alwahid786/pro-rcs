@@ -3,50 +3,35 @@ export type FaqItem = {
   answer: string;
 };
 
+// Answers are drafts (the design only shows questions) — confirm with the client.
 export const faqSectionContent = {
-  badge: "Frequently Asked Questions",
-  heading: {
-    prefix: "Got",
-    highlight: "Questions?",
-  },
-  cta: {
-    title: "Still have questions?",
-    description: "Our restaurant growth specialists are ready to understand your challenges and craft a custom strategy for your business.",
-    buttonLabel: "Book a Free Consultation",
-    helperLabel: "Need More Help?",
-    joinLabel: "Join 200+ growing restaurants",
-  },
+  badge: "Straight answers",
+  heading: "Questions owners ask before franchising.",
   items: [
     {
-      question: "How can RCS help increase my restaurant revenue?",
+      question: "How do I know if my restaurant is ready to franchise?",
       answer:
-        "We take a data-driven approach to identify growth opportunities across operations, marketing, and customer experience. From menu engineering and pricing optimization to digital marketing campaigns and loyalty programs, we implement strategies that deliver measurable revenue growth within 60-90 days.",
+        "Start with a readiness assessment. We review unit economics, how well your operations are documented, brand protection and supply — then tell you plainly what's in place, what's missing, and what it takes.",
     },
     {
-      question: "Do you work with new restaurants or only established brands?",
+      question: "Do you write the FDD?",
       answer:
-        "We support both new and established brands. For startups, we help build strong systems and launch readiness. For established businesses, we optimize operations, scale expansion, and improve profitability.",
+        "We build everything that goes into it — the franchise model, financials, manuals and operating standards — and prepare the FDD and franchise agreement together with licensed franchise attorneys from our partner network.",
     },
     {
-      question: "What services are included in your consulting packages?",
+      question: "Do you only work with franchise brands?",
       answer:
-        "Our packages can include operational audits, growth strategy, franchise structuring, supply-chain optimization, brand positioning, and implementation support based on your goals.",
+        "No. Many clients are independent restaurants with one to three locations, and we help multi-unit operators standardize whether or not they ever franchise.",
     },
     {
-      question: "How long does a typical restaurant growth project take?",
+      question: "Can you help us expand internationally?",
       answer:
-        "Most projects run between 8 and 16 weeks depending on scope, existing systems, and growth targets. We define milestones early so progress stays measurable.",
+        "Yes. We take U.S. brands into Canada and the GCC, and GCC brands into North America — feasibility, legal setup, sourcing and site selection.",
     },
     {
-      question: "Can you help with franchising and expansion?",
+      question: "Do you stay involved after launch?",
       answer:
-        "Yes. We help design franchise-ready systems, documentation, and expansion roadmaps so your brand can scale consistently across locations.",
-    },
-    {
-      question: "Do you offer remote consulting services?",
-      answer:
-        "Yes. We work with clients remotely and on-site, using a flexible model based on your market, team setup, and project phase.",
+        "Yes. In the Scale stage we monitor performance across your network with QC Advanced and keep refining operations, supply and strategy as you grow.",
     },
   ] satisfies FaqItem[],
 };
-

@@ -1,31 +1,18 @@
-import Facebook from "@/assets/icons/socials/Facebook";
-import Instagram from "@/assets/icons/socials/Instagram";
-import Linkedin from "@/assets/icons/socials/Linkedin";
-import Youtube from "@/assets/icons/socials/Youtube";
-import type { ComponentType } from "react";
-
-export type FooterNavLink = {
+export type FooterLink = {
   label: string;
   href: string;
 };
 
-export type FooterSocialLink = {
-  label: string;
-  href: string;
-  icon: ComponentType;
+export const footerContent = {
+  company: "Restaurant Consulting Services, LLC · Dearborn, Michigan",
+  copyright: `© ${new Date().getFullYear()} PRO RCS`,
 };
 
-export const footerNavLinks: FooterNavLink[] = [
-  { label: "Terms", href: "#" },
+// "#" = page not built yet (Blog, Privacy, LinkedIn URL)
+export const footerLinks: FooterLink[] = [
+  { label: "Services", href: "#what-we-build" },
+  { label: "Results", href: "#results" },
+  { label: "Blog", href: "#" },
   { label: "Privacy", href: "#" },
-  { label: "Cookies", href: "#" },
-  { label: "Product", href: "#" },
-  { label: "Company", href: "#" },
-];
-
-export const footerSocialLinks: FooterSocialLink[] = [
-  { label: "LinkedIn", href: "#", icon: Linkedin },
-  { label: "Facebook", href: "#", icon: Facebook },
-  { label: "Instagram", href: "#", icon: Instagram },
-  { label: "YouTube", href: "#", icon: Youtube },
+  { label: "LinkedIn", href: "#" },
 ];

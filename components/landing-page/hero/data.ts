@@ -1,25 +1,33 @@
-import logo1 from "@/assets/imgs/hero-car/logo-1.png";
-import logo2 from "@/assets/imgs/hero-car/logo-2.png";
-import logo3 from "@/assets/imgs/hero-car/logo-3.png";
-import logo4 from "@/assets/imgs/hero-car/logo-4.png";
-import logo5 from "@/assets/imgs/hero-car/logo-5.png";
-import logo6 from "@/assets/imgs/hero-car/logo-6.png";
-import logo7 from "@/assets/imgs/hero-car/logo-7.png";
-import logo8 from "@/assets/imgs/hero-car/logo-8.png";
-import type { StaticImageData } from "next/image";
+export type ReadinessStatus = "ready" | "needs-work" | "missing";
 
-export type HeroCarouselLogo = {
-  src: StaticImageData;
-  alt: string;
+export type ReadinessRow = {
+  label: string;
+  status: ReadinessStatus;
 };
 
-export const heroCarouselLogos: HeroCarouselLogo[] = [
-  { src: logo1, alt: "Hashem's 1959" },
-  { src: logo2, alt: "Partner logo" },
-  { src: logo3, alt: "Sarouja" },
-  { src: logo4, alt: "Partner logo" },
-  { src: logo5, alt: "Partner logo" },
-  { src: logo6, alt: "Partner logo" },
-  { src: logo7, alt: "Partner logo" },
-  { src: logo8, alt: "Partner logo" },
-];
+export const heroContent = {
+  badge: "Franchise development · U.S. · Canada · GCC",
+  heading: {
+    prefix: "Your restaurant works. We make it",
+    highlight: "franchisable.",
+  },
+  description: "RCS turns proven restaurant concepts into franchise systems — so location #20 runs exactly like location #1.",
+  primaryButton: { label: "Check if you're franchise-ready →", href: "#contact" },
+  secondaryButton: { label: "How it works", href: "#process" },
+};
+
+export const readinessReport = {
+  eyebrow: "Franchise-readiness report",
+  title: "Your Brand · 3 locations",
+  subtitle: "Sample report",
+  score: 62,
+  rows: [
+    { label: "Unit economics", status: "ready" },
+    { label: "Brand & trademark", status: "ready" },
+    { label: "Recipes & food costing", status: "needs-work" },
+    { label: "Supply agreements", status: "needs-work" },
+    { label: "Operations manual & SOPs", status: "missing" },
+    { label: "FDD & franchise agreement", status: "missing" },
+  ] satisfies ReadinessRow[],
+  footer: { text: "RCS builds what's missing.", meta: "4 gaps → 1 team" },
+};

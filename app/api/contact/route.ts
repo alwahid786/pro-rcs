@@ -2,32 +2,30 @@ import {
   buildContactFormEmailHtml,
   buildContactFormEmailSubject,
   buildContactFormEmailText,
+  type ContactFormEmailData,
 } from "@/lib/emails/contact-form-email";
 import nodemailer from "nodemailer";
 import { NextResponse } from "next/server";
 
-type ContactPayload = {
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone?: string;
-  message: string;
-};
-
 const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+// trims and caps length so the email can't be flooded
+const clean = (value: unknown, max = 200) => (typeof value === "string" ? value.trim().slice(0, max) : "");
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as Partial<ContactPayload>;
+    const body = (await request.json()) as Record<string, unknown>;
 
-    const firstName = body.firstName?.trim() ?? "";
-    const lastName = body.lastName?.trim() ?? "";
-    const email = body.email?.trim() ?? "";
-    const phone = body.phone?.trim() ?? "";
-    const message = body.message?.trim() ?? "";
+    const fullName = clean(body.fullName);
+    const brand = clean(body.brand);
+    const email = clean(body.email);
+    const phone = clean(body.phone, 40);
+    const locations = clean(body.locations, 40);
+    const market = clean(body.market, 60);
+    const message = clean(body.message, 5000);
 
-    if (!firstName || !email || !message) {
-      return NextResponse.json({ message: "First name, email, and message are required." }, { status: 400 });
+    if (!fullName || !email || !message) {
+      return NextResponse.json({ message: "Name, email, and what you're trying to solve are required." }, { status: 400 });
     }
 
     if (!isValidEmail(email)) {
@@ -57,7 +55,7 @@ export async function POST(request: Request) {
       },
     });
 
-    const emailData = { firstName, lastName, email, phone, message };
+    const emailData: ContactFormEmailData = { fullName, brand, email, phone, locations, market, message };
 
     await transporter.sendMail({
       from: fromEmail,

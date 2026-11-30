@@ -1,26 +1,42 @@
-import StarIcon from "@/assets/icons/StarIcon";
 import { cn } from "@/lib/utils";
 
+export type BadgeTone = "default" | "inverse" | "saffron";
+
 type BadgeProps = {
-  showIcon?: boolean;
   text: string;
-  variant?: "default" | "glass";
+  // eyebrow: dash + small caps label. pill: small filled tag.
+  variant?: "eyebrow" | "pill";
+  // default = light section, inverse = dark section, saffron = saffron section
+  tone?: BadgeTone;
   className?: string;
 };
 
-const Badge = ({ showIcon = true, text, variant = "default", className }: BadgeProps) => {
+const eyebrowDash: Record<BadgeTone, string> = {
+  default: "bg-primary",
+  inverse: "bg-primary",
+  saffron: "bg-ink",
+};
+
+const eyebrowText: Record<BadgeTone, string> = {
+  default: "text-text-secondary",
+  inverse: "text-white/70",
+  saffron: "text-ink",
+};
+
+const Badge = ({ text, variant = "eyebrow", tone = "default", className }: BadgeProps) => {
+  if (variant === "pill") {
+    return (
+      <span className={cn("inline-flex w-fit items-center rounded-full bg-ink px-2.5 py-1 font-sans text-[11px] font-semibold text-white", className)}>
+        {text}
+      </span>
+    );
+  }
+
   return (
-    <div
-      className={cn(
-        "flex w-fit items-center gap-2 rounded-full py-1.5 pl-3 pr-5 text-white",
-        variant === "default" && "bg-secondary shadow-glass",
-        variant === "glass" && "border border-white/10 bg-white/5 shadow-[0_4px_24px_rgba(0,0,0,0.35)]",
-        className,
-      )}
-    >
-      {showIcon && <StarIcon />}
-      <span className="font-sans text-xs font-bold uppercase tracking-[0.08em]">{text}</span>
-    </div>
+    <span className={cn("inline-flex items-center gap-3", className)}>
+      <span aria-hidden className={cn("h-0.5 w-5 rounded-full", eyebrowDash[tone])} />
+      <span className={cn("font-sans text-[11px] font-semibold uppercase tracking-[0.14em]", eyebrowText[tone])}>{text}</span>
+    </span>
   );
 };
 

@@ -1,35 +1,25 @@
-import { AboutSection } from "@/components/about";
 import {
+  CaseStudySection,
   ContactSection,
   FaqSection,
   Hero,
   HowItWorksSection,
-  ProcessSection,
-  RealProblemsSection,
-  ResultsSection,
-  StrategySection,
-  TestimonialsSection,
-  UpperFooterSection,
-  WhatSetsApartSection,
+  TrackRecordSection,
+  WhatWeBuildSection,
+  WhoWeHelpSection,
 } from "@/components/landing-page";
-import { ServiceSection } from "@/components/services";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <ResultsSection />
-      <ServiceSection />
-      <StrategySection />
+      <TrackRecordSection />
+      <WhoWeHelpSection />
+      <WhatWeBuildSection />
       <HowItWorksSection />
-      <RealProblemsSection />
-      <WhatSetsApartSection />
-      <ProcessSection />
-      <TestimonialsSection />
+      <CaseStudySection />
       <FaqSection />
-      <AboutSection />
       <ContactSection />
-      <UpperFooterSection />
     </>
   );
 }

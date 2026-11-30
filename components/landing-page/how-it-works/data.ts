@@ -1,72 +1,38 @@
-import Assesment from "@/assets/icons/hiw/Assesment";
-import Discovery from "@/assets/icons/hiw/Discovery";
-import GlobalReach from "@/assets/icons/hiw/GlobalReach";
-import Implementation from "@/assets/icons/hiw/Implementation";
-import Optimziation from "@/assets/icons/hiw/Optimziation";
-import OurPositioning from "@/assets/icons/hiw/OurPositioning";
-import type { ComponentType } from "react";
-
-export type HowItWorksStep = {
-  number: string;
+export type HowItWorksStepContent = {
   title: string;
   description: string;
-  icon: ComponentType;
-};
-
-export type HowItWorksFeature = {
-  title: string;
-  description: string;
-  icon: ComponentType;
-  tags?: string[];
+  deliverable: string;
 };
 
 export const howItWorksContent = {
-  badge: "Our Working",
-  heading: {
-    prefix: "How It",
-    highlight: "Works",
-  },
+  badge: "How it works",
+  heading: "From one successful location to a franchise network.",
+  deliverablePrefix: "You get:",
   steps: [
     {
-      number: "01",
-      title: "Discovery",
-      description: "We learn your business inside out — operations, goals, and growth gaps.",
-      icon: Discovery,
+      title: "Assess",
+      description: "We study your operations, numbers, brand and market to answer one question: can this concept be replicated profitably?",
+      deliverable: "Readiness report & roadmap",
     },
     {
-      number: "02",
-      title: "Assessment",
-      description:
-        "We audit your systems, team, and processes to identify gaps and prioritize the biggest opportunities.",
-      icon: Assesment,
+      title: "Build",
+      description: "We create the franchise system — model, manuals, menu standards, supply agreements, and legal documents with partner counsel.",
+      deliverable: "A complete franchise system",
     },
     {
-      number: "03",
-      title: "Implementation",
-      description:
-        "We execute the plan alongside your team — rolling out solutions, training staff, and tracking progress.",
-      icon: Implementation,
+      title: "Launch",
+      description: "We help recruit and qualify franchisees, select sites, and guide build-out and training for the first units.",
+      deliverable: "First franchised locations open",
     },
     {
-      number: "04",
-      title: "Optimization",
-      description:
-        "We fine-tune what's working, eliminate what's not, and set you up for sustainable, long-term growth.",
-      icon: Optimziation,
+      title: "Scale",
+      description: "We monitor performance across the network and refine operations, supply and strategy as you grow.",
+      deliverable: "Ongoing support & QC",
     },
-  ] satisfies HowItWorksStep[],
-  features: [
-    {
-      title: "Global Reach",
-      description: "Currently working with clients across three key markets, delivering results where it matters most.",
-      icon: GlobalReach,
-      tags: ["United States", "Canada", "GCC"],
-    },
-    {
-      title: "Our Positioning",
-      description:
-        "Positioned at the crossroads of strategy and execution, we serve ambitious restaurant businesses that need more than advice — they need systems, partnerships, and a dedicated team committed to their growth.",
-      icon: OurPositioning,
-    },
-  ] satisfies HowItWorksFeature[],
+  ] satisfies HowItWorksStepContent[],
+  banner: {
+    eyebrow: "Stage 4 runs on our own software",
+    text: "QC Advanced puts every location on the same photo-verified checklists — one dashboard shows which units are slipping.",
+    button: { label: "See QC Advanced →", href: "https://qcadvanced.com/" },
+  },
 };

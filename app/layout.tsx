@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { DM_Sans, Inter } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 
-const dmSans = DM_Sans({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  weight: ["700", "800"],
+  variable: "--font-archivo",
 });
 
 const inter = Inter({
@@ -15,8 +16,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "PRO RCS",
-  description: "From startup to multi-location growth, we build the structure, processes, and partnerships that keep your operations efficient, compliant, and profitable.",
+  title: "PRO RCS — Restaurant Consulting Services",
+  description:
+    "RCS turns proven restaurant concepts into franchise systems — so location #20 runs exactly like location #1. Franchise development across the U.S., Canada and the GCC.",
 };
 
 export default function RootLayout({
@@ -25,11 +27,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col overflow-x-clip bg-background font-sans text-foreground">
+    <html lang="en" className={`${archivo.variable} ${inter.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col overflow-x-clip bg-background font-sans text-text">
         <Header />
-        <main className="flex-1 overflow-x-clip">{children} </main>
-
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

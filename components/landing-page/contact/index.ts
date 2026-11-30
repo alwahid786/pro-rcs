@@ -1,2 +1,4 @@
 export { default as ContactSection } from "./ContactSection";
-export { contactSectionContent } from "./data";
+export { default as ContactDetails } from "./ContactDetails";
+export { default as ContactForm } from "./ContactForm";
+export { contactSectionContent, type ContactDetail, type ContactDetailType } from "./data";

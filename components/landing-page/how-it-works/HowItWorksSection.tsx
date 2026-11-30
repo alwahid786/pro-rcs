@@ -1,29 +1,39 @@
-import HowItWorksFeatureCard from "./HowItWorksFeatureCard";
-import HowItWorksStepCard from "./HowItWorksStepCard";
+import HowItWorksStep from "./HowItWorksStep";
 import { howItWorksContent } from "./data";
+import Button from "@/components/ui/Button";
 import HeadingBlock from "@/components/ui/HeadingBlock";
 
 const HowItWorksSection = () => {
-  const { badge, heading, steps, features } = howItWorksContent;
+  const { badge, heading, steps, banner } = howItWorksContent;
 
   return (
-    <section className="bg-white container mx-auto py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto flex flex-col gap-10">
-        <HeadingBlock badge={badge} heading={heading} weight="regular" />
+    <section id="process" className="bg-cream py-20 sm:py-24">
+      <div className="container flex flex-col gap-12">
+        <HeadingBlock badge={badge} heading={heading} headingClassName="max-w-lg" />
 
-        <div className="flex flex-col gap-5">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step) => (
-              <HowItWorksStepCard key={step.number} {...step} />
-            ))}
-          </div>
+        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {steps.map((step, index) => (
+            <HowItWorksStep key={step.title} index={index} {...step} />
+          ))}
+        </ol>
 
-          <div className="grid gap-5 lg:grid-cols-2">
-            {features.map((feature) => (
-              <HowItWorksFeatureCard key={feature.title} {...feature} />
-            ))}
+        {/* QC Advanced banner */}
+        <aside className="flex flex-col gap-6 rounded-2xl bg-ink p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <div className="flex max-w-2xl flex-col gap-2">
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">{banner.eyebrow}</p>
+            <p className="font-display text-lg font-bold leading-snug tracking-[-0.01em] text-white">{banner.text}</p>
           </div>
-        </div>
+          <Button
+            href={banner.button.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="outline"
+            size="sm"
+            className="shrink-0 self-start sm:self-auto"
+          >
+            {banner.button.label}
+          </Button>
+        </aside>
       </div>
     </section>
   );

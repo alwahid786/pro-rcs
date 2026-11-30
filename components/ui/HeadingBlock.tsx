@@ -1,49 +1,29 @@
-import Badge from "@/components/ui/Badge";
-import type { HeadingSegment } from "@/components/content/types";
-import Heading, { type HeadingWeight, type MulticolorHeading } from "@/components/ui/Heading";
+import Badge, { type BadgeTone } from "@/components/ui/Badge";
+import Heading, { type HeadingSize } from "@/components/ui/Heading";
 import { cn } from "@/lib/utils";
 
-type HeadingBlockBaseProps = {
+type HeadingBlockProps = {
   badge: string;
-  isCenter?: boolean;
-  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
-  size?: "display" | "display-sm";
-  uppercase?: boolean;
-  weight?: HeadingWeight;
+  heading: string;
+  description?: string;
+  as?: "h1" | "h2";
+  size?: HeadingSize;
+  tone?: BadgeTone;
   className?: string;
   headingClassName?: string;
 };
 
-type HeadingBlockProps = HeadingBlockBaseProps &
-  ({ heading: MulticolorHeading; segments?: never } | { segments: HeadingSegment[]; heading?: never });
-
-const HeadingBlock = ({
-  badge,
-  heading,
-  segments,
-  isCenter = false,
-  as = "h2",
-  size = "display",
-  uppercase = true,
-  weight = "regular",
-  className,
-  headingClassName = "",
-}: HeadingBlockProps) => {
+/** Eyebrow badge + display heading + optional intro — the header of every section. */
+const HeadingBlock = ({ badge, heading, description, as = "h2", size = "section", tone = "default", className, headingClassName }: HeadingBlockProps) => {
   return (
-    <div className={cn("flex w-full flex-col gap-6", isCenter ? "items-center" : "items-start", className)}>
-      <Badge showIcon text={badge} />
-
-      <Heading as={as} align={isCenter ? "center" : "left"} multicolor={heading} size={size} uppercase={uppercase} weight={weight} className={headingClassName}>
-        {segments?.map((segment, index) =>
-          segment.highlight ? (
-            <span key={index} className="text-primary">
-              {segment.text}
-            </span>
-          ) : (
-            <span key={index}>{segment.text}</span>
-          ),
-        )}
+    <div className={cn("flex flex-col items-start gap-5", className)}>
+      <Badge text={badge} tone={tone} />
+      <Heading as={as} size={size} tone={tone === "inverse" ? "inverse" : "default"} className={headingClassName}>
+        {heading}
       </Heading>
+      {description && (
+        <p className={cn("max-w-md font-sans text-[15px] leading-relaxed", tone === "inverse" ? "text-white/75" : "text-text-secondary")}>{description}</p>
+      )}
     </div>
   );
 };
