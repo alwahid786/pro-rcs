@@ -5,20 +5,20 @@ function clock() {
         <path
           d="M0 22.1255C0 9.90591 9.90591 0 22.1255 0C34.3451 0 44.251 9.90591 44.251 22.1255C44.251 34.3451 34.3451 44.251 22.1255 44.251C9.90591 44.251 0 34.3451 0 22.1255Z"
           fill="#EB692C"
-          fill-opacity="0.15"
+          fillOpacity="0.15"
         />
         <path
           d="M22.1252 30.4222C26.7075 30.4222 30.4222 26.7075 30.4222 22.1252C30.4222 17.5428 26.7075 13.8281 22.1252 13.8281C17.5428 13.8281 13.8281 17.5428 13.8281 22.1252C13.8281 26.7075 17.5428 30.4222 22.1252 30.4222Z"
           stroke="#EB692C"
-          stroke-width="1.65941"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.65941"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        <path d="M22.125 17.1445V22.1228L25.4438 23.7822" stroke="#EB692C" stroke-width="1.65941" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M22.125 17.1445V22.1228L25.4438 23.7822" stroke="#EB692C" strokeWidth="1.65941" strokeLinecap="round" strokeLinejoin="round" />
       </g>
       <defs>
-        <filter id="filter0_iiii_556_3855" x="0" y="0" width="44.251" height="52.6507" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+        <filter id="filter0_iiii_556_3855" x="0" y="0" width="44.251" height="52.6507" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
           <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
           <feOffset dy="8.40074" />

@@ -58,7 +58,7 @@ const MobileMenu = ({ open, onClose }: MobileMenuProps) => {
                   <div className="overflow-hidden">
                     <ul className="flex flex-col gap-0.5 pb-2 pl-2">
                       {item.children.map((child) => (
-                        <li key={child.href}>
+                        <li key={`${child.label}-${child.href}`}>
                           <Link
                             href={child.href}
                             onClick={onClose}

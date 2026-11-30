@@ -51,7 +51,7 @@ const FaqSection = () => {
 
                       <motion.span
                         animate={{
-                          backgroundColor: isOpen ? "var(--primary)" : "transparent",
+                          backgroundColor: isOpen ? "var(--primary)" : "rgba(235, 105, 44, 0)",
                           color: isOpen ? "#ffffff" : "var(--primary)",
                           scale: isOpen ? 1.05 : 1,
                         }}

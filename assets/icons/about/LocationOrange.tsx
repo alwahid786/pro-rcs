@@ -5,26 +5,26 @@ function LocationOrange() {
         <path
           d="M0 22.1255C0 9.90591 9.90591 0 22.1255 0C34.3451 0 44.251 9.90591 44.251 22.1255C44.251 34.3451 34.3451 44.251 22.1255 44.251C9.90591 44.251 0 34.3451 0 22.1255Z"
           fill="#EB692C"
-          fill-opacity="0.15"
+          fillOpacity="0.15"
         />
         <path
           d="M22.6241 30.2555C24.1673 28.923 28.7631 24.6085 28.7631 20.4658C28.7631 18.7054 28.0638 17.017 26.819 15.7722C25.5742 14.5274 23.8858 13.8281 22.1254 13.8281C20.365 13.8281 18.6767 14.5274 17.4319 15.7722C16.1871 17.017 15.4878 18.7054 15.4878 20.4658C15.4878 24.6085 20.0835 28.923 21.6268 30.2555C21.7706 30.3636 21.9456 30.422 22.1254 30.422C22.3053 30.422 22.4803 30.3636 22.6241 30.2555Z"
           stroke="#EB692C"
-          stroke-width="1.65941"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.65941"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
         <path
           d="M22.1253 22.9548C23.5 22.9548 24.6145 21.8404 24.6145 20.4657C24.6145 19.091 23.5 17.9766 22.1253 17.9766C20.7506 17.9766 19.6362 19.091 19.6362 20.4657C19.6362 21.8404 20.7506 22.9548 22.1253 22.9548Z"
           stroke="#EB692C"
-          stroke-width="1.65941"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.65941"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </g>
       <defs>
-        <filter id="filter0_iiii_556_3845" x="0" y="0" width="44.251" height="52.6507" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+        <filter id="filter0_iiii_556_3845" x="0" y="0" width="44.251" height="52.6507" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
           <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
           <feOffset dy="8.40074" />

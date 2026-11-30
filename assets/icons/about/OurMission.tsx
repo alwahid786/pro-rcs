@@ -5,7 +5,7 @@ function OurMission() {
         <path
           d="M0 15.4878C0 6.93413 6.93414 0 15.4878 0H37.6133C46.167 0 53.1012 6.93414 53.1012 15.4878V37.6133C53.1012 46.167 46.167 53.1012 37.6133 53.1012H15.4878C6.93413 53.1012 0 46.167 0 37.6133V15.4878Z"
           fill="#EB692C"
-          fill-opacity="0.1"
+          fillOpacity="0.1"
         />
         <path
           d="M26.5505 15.4844L29.9689 22.4097L37.6133 23.527L32.0819 28.9145L33.3873 36.5257L26.5505 32.9303L19.7138 36.5257L21.0192 28.9145L15.4878 23.527L23.1321 22.4097L26.5505 15.4844Z"
@@ -13,8 +13,8 @@ function OurMission() {
         />
       </g>
       <defs>
-        <filter id="filter0_iiii_556_3642" x="0" y="0" width="53.1011" height="61.5023" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-          <feFlood flood-opacity="0" result="BackgroundImageFix" />
+        <filter id="filter0_iiii_556_3642" x="0" y="0" width="53.1011" height="61.5023" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+          <feFlood floodOpacity="0" result="BackgroundImageFix" />
           <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
           <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
           <feOffset dy="8.40074" />
