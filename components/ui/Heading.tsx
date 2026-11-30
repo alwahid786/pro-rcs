@@ -38,7 +38,7 @@ const Heading = ({ as = "h2", size = "section", tone = "default", multicolor, cl
   const Component = as;
 
   return (
-    <Component className={cn("heading-display text-balance", sizeStyles[size], toneStyles[tone], className)} {...props}>
+    <Component className={cn("heading-display", sizeStyles[size], toneStyles[tone], className)} {...props}>
       {multicolor ? (
         <>
           {multicolor.prefix} <span className="text-primary">{multicolor.highlight}</span>

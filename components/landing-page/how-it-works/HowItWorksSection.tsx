@@ -9,7 +9,7 @@ const HowItWorksSection = () => {
   return (
     <section id="process" className="bg-cream py-20 sm:py-24">
       <div className="container flex flex-col gap-12">
-        <HeadingBlock badge={badge} heading={heading} headingClassName="max-w-lg" />
+        <HeadingBlock badge={badge} heading={heading} headingClassName="lg:max-w-[52%]" />
 
         <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {steps.map((step, index) => (

@@ -9,7 +9,7 @@ const TrackRecordSection = () => {
   return (
     <section id="track-record" className="bg-background py-20 sm:py-24">
       <div className="container flex flex-col gap-12">
-        <HeadingBlock badge={badge} heading={heading} description={description} headingClassName="max-w-xl" />
+        <HeadingBlock badge={badge} heading={heading} description={description} headingClassName="lg:max-w-[60%]" />
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {stats.map((stat) => (

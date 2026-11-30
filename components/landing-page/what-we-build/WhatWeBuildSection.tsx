@@ -10,7 +10,7 @@ const WhatWeBuildSection = () => {
     <section id="what-we-build" className="bg-background py-20 sm:py-24">
       <div className="container flex flex-col gap-12">
         <div className="flex flex-col gap-5">
-          <HeadingBlock badge={badge} heading={heading} description={description} headingClassName="max-w-xl" />
+          <HeadingBlock badge={badge} heading={heading} description={description} headingClassName="lg:max-w-[59%]" />
           <div className="flex gap-5">
             <ServiceTag inHouse />
             <ServiceTag inHouse={false} />

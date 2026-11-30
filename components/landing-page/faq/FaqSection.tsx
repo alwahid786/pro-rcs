@@ -14,10 +14,10 @@ const FaqSection = () => {
 
   return (
     <section id="faq" className="bg-cream py-20 sm:py-24">
-      <div className="container grid gap-10 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-24">
+      <div className="container grid gap-10 lg:grid-cols-[24%_62%] lg:justify-between">
         <div className="flex flex-col items-start gap-5">
           <Badge text={badge} />
-          <Heading size="compact">{heading}</Heading>
+          <Heading>{heading}</Heading>
         </div>
 
         <ul className="border-t border-border">
@@ -33,7 +33,7 @@ const FaqSection = () => {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-6 py-5 text-left font-sans text-[15px] font-semibold text-ink"
+                    className="flex w-full items-center justify-between gap-6 py-5 text-left font-sans text-[15px] font-semibold lg:py-6 lg:text-lg xl:text-xl text-ink"
                   >
                     {item.question}
                     <span aria-hidden className="shrink-0 text-lg font-normal transition-transform duration-300" style={{ transform: isOpen ? "rotate(45deg)" : "none" }}>
