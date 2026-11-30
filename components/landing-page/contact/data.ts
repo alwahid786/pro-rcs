@@ -7,7 +7,7 @@ export type ContactDetail = {
 };
 
 export const contactSectionContent = {
-  badge: "Franchise-readiness call",
+  badge: "Franchise readiness call",
   heading: "Find out in 30 minutes if your concept is ready to franchise.",
   description: "Tell us about your restaurant. We'll tell you honestly what's in place, what's missing, and what it takes.",
   details: [
@@ -20,7 +20,7 @@ export const contactSectionContent = {
     brand: "Restaurant / brand",
     email: "Email",
     phone: "Phone",
-    locations: { label: "Locations today", options: ["1", "2–3", "4–10", "11–25", "25+"] },
+    locations: { label: "Locations today", options: ["1", "2 to 3", "4 to 10", "11 to 25", "25+"] },
     market: { label: "Where do you want to grow?", options: ["United States", "Canada", "GCC", "Multiple markets"] },
     message: "What are you trying to solve?",
     submit: "Book my readiness call",

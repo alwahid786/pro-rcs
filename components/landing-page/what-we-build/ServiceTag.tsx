@@ -1,7 +1,7 @@
 import { whatWeBuildContent } from "./data";
 import { cn } from "@/lib/utils";
 
-/** Filled dot = in-house, hollow dot = with partners. */
+/** Filled dot = in house, hollow dot = with partners. */
 const ServiceTag = ({ inHouse }: { inHouse: boolean }) => {
   const { legend } = whatWeBuildContent;
 

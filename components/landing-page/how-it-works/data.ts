@@ -16,12 +16,12 @@ export const howItWorksContent = {
     },
     {
       title: "Build",
-      description: "We create the franchise system — model, manuals, menu standards, supply agreements, and legal documents with partner counsel.",
+      description: "We create the franchise system model, manuals, menu standards, supply agreements, and legal documents with partner counsel.",
       deliverable: "A complete franchise system",
     },
     {
       title: "Launch",
-      description: "We help recruit and qualify franchisees, select sites, and guide build-out and training for the first units.",
+      description: "We help recruit and qualify franchisees, select sites, and guide build out and training for the first units.",
       deliverable: "First franchised locations open",
     },
     {
@@ -32,7 +32,7 @@ export const howItWorksContent = {
   ] satisfies HowItWorksStepContent[],
   banner: {
     eyebrow: "Stage 4 runs on our own software",
-    text: "QC Advanced puts every location on the same photo-verified checklists — one dashboard shows which units are slipping.",
+    text: "QC Advanced puts every location on the same photo verified checklists one dashboard shows which units are slipping.",
     button: { label: "See QC Advanced →", href: "https://qcadvanced.com/" },
   },
 };

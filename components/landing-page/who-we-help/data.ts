@@ -10,10 +10,10 @@ export const whoWeHelpContent = {
   heading: "Wherever you are between one restaurant and a franchise network.",
   cards: [
     {
-      tag: "1–3 locations",
+      tag: "1 to 3 locations",
       quote: "“Customers keep asking if we franchise.”",
-      description: "Your concept works, but it lives in your head and your kitchen. We assess whether it can be replicated — and what it takes.",
-      linkLabel: "Franchise-readiness assessment",
+      description: "Your concept works, but it lives in your head and your kitchen. We assess whether it can be replicated, and what it takes.",
+      linkLabel: "Franchise readiness assessment",
     },
     {
       tag: "Growing or franchising",

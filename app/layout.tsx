@@ -16,9 +16,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "PRO RCS — Restaurant Consulting Services",
+  title: "PRO RCS Restaurant Consulting Services",
   description:
-    "RCS turns proven restaurant concepts into franchise systems — so location #20 runs exactly like location #1. Franchise development across the U.S., Canada and the GCC.",
+    "RCS turns proven restaurant concepts into franchise systems so location #20 runs exactly like location #1. Franchise development across the U.S., Canada and the GCC.",
 };
 
 export default function RootLayout({

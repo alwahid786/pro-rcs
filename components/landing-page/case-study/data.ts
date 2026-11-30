@@ -3,7 +3,7 @@ export type CaseStudyStat = {
   label: string;
 };
 
-// Placeholder copy from the design — replace with a real, client-approved case study.
+// Placeholder copy from the design replace with a real, client-approved case study.
 export const caseStudyContent = {
   badge: "Case study",
   heading: "[Client brand]: from [X] corporate stores to [Y] franchised units in [Z] states.",
@@ -13,6 +13,6 @@ export const caseStudyContent = {
   stats: [
     { value: "[#]", label: "Franchised locations opened" },
     { value: "[#] mo", label: "From first call to first franchisee" },
-    { value: "[#]%", label: "Food-cost reduction via supply agreements" },
+    { value: "[#]%", label: "Food cost reduction via supply agreements" },
   ] satisfies CaseStudyStat[],
 };

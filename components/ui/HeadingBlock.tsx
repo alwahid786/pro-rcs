@@ -13,7 +13,7 @@ type HeadingBlockProps = {
   headingClassName?: string;
 };
 
-/** Eyebrow badge + display heading + optional intro — the header of every section. */
+/** Eyebrow badge + display heading + optional intro the header of every section. */
 const HeadingBlock = ({ badge, heading, description, as = "h2", size = "section", tone = "default", className, headingClassName }: HeadingBlockProps) => {
   return (
     <div className={cn("flex flex-col items-start gap-5", className)}>

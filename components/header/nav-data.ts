@@ -3,7 +3,7 @@ export type NavItem = {
   href: string;
 };
 
-// In-page anchors — each matches a section id on the homepage.
+// In-page anchors each matches a section id on the homepage.
 export const navItems: NavItem[] = [
   { label: "Who we help", href: "#who-we-help" },
   { label: "What we build", href: "#what-we-build" },

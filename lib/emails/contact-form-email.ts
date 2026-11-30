@@ -24,18 +24,17 @@ const getRows = (data: ContactFormEmailData): [string, string][] => [
 ];
 
 export const buildContactFormEmailSubject = ({ fullName, brand }: ContactFormEmailData) =>
-  `New readiness call request — ${fullName}${brand ? ` (${brand})` : ""}`;
+  `New readiness call request from ${fullName}${brand ? ` (${brand})` : ""}`;
 
 export const buildContactFormEmailText = (data: ContactFormEmailData) =>
   [
-    "New franchise-readiness call request — PRO RCS",
+    "New franchise readiness call request for PRO RCS",
     "",
     ...getRows(data).map(([label, value]) => `${label}: ${value}`),
     "",
     "What they're trying to solve:",
     data.message,
     "",
-    "—",
     "Sent from the PRO RCS website.",
   ].join("\n");
 
@@ -66,7 +65,7 @@ export const buildContactFormEmailHtml = (data: ContactFormEmailData) => {
             <tr>
               <td style="background-color:#111111;padding:28px 32px;">
                 <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#f2b233;font-weight:700;">PRO RCS</p>
-                <h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:800;color:#ffffff;">New franchise-readiness call request</h1>
+                <h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:800;color:#ffffff;">New franchise readiness call request</h1>
                 <p style="margin:10px 0 0;font-size:13px;color:rgba(255,255,255,0.7);">Submitted ${escapeHtml(submittedAt)}</p>
               </td>
             </tr>

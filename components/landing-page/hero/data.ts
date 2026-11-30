@@ -11,13 +11,13 @@ export const heroContent = {
     prefix: "Your restaurant works. We make it",
     highlight: "franchisable.",
   },
-  description: "RCS turns proven restaurant concepts into franchise systems — so location #20 runs exactly like location #1.",
-  primaryButton: { label: "Check if you're franchise-ready →", href: "#contact" },
+  description: "RCS turns proven restaurant concepts into franchise systems so location #20 runs exactly like location #1.",
+  primaryButton: { label: "Check if you're franchise ready →", href: "#contact" },
   secondaryButton: { label: "How it works", href: "#process" },
 };
 
 export const readinessReport = {
-  eyebrow: "Franchise-readiness report",
+  eyebrow: "Franchise readiness report",
   title: "Your Brand · 3 locations",
   subtitle: "Sample report",
   score: 62,

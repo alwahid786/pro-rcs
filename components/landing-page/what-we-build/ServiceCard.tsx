@@ -21,7 +21,7 @@ const ServiceCard = ({ index, title, inHouse, summary, items }: ServiceCardProps
         {items.map((item) => (
           <li key={item} className="flex gap-3 font-sans text-[13px] leading-snug text-ink">
             <span aria-hidden className="shrink-0">
-              —
+              •
             </span>
             {item}
           </li>

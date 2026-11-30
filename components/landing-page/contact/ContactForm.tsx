@@ -33,7 +33,7 @@ const ContactForm = () => {
       const result = (await response.json()) as { message?: string };
       if (!response.ok) throw new Error(result.message ?? "Failed to send your request.");
 
-      setStatus({ type: "success", message: result.message ?? "Thanks — we'll be in touch shortly." });
+      setStatus({ type: "success", message: result.message ?? "Thanks we'll be in touch shortly." });
       formElement.reset();
     } catch (error) {
       setStatus({ type: "error", message: error instanceof Error ? error.message : "Failed to send your request." });
