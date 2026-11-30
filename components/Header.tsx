@@ -2,7 +2,7 @@
 
 import logo from "@/assets/imgs/logo-mark-light.png";
 import MobileMenu from "@/components/header/MobileMenu";
-import { navCta, navItems } from "@/components/header/nav-data";
+import { navCta, navItems, navSignIn } from "@/components/header/nav-data";
 import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -38,7 +38,10 @@ const Header = () => {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3 justify-self-end">
+        <div className="flex items-center gap-3 justify-self-end sm:gap-6">
+          <a href={navSignIn.href} className="hidden font-sans text-[15px] font-semibold text-primary transition-colors hover:text-primary-dark sm:inline lg:text-base">
+            {navSignIn.label}
+          </a>
           <Button href={navCta.href} className="hidden sm:inline-flex lg:px-7 lg:text-base">
             {navCta.label}
           </Button>

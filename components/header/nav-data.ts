@@ -12,3 +12,5 @@ export const navItems: NavItem[] = [
 ];
 
 export const navCta: NavItem = { label: "Book a readiness call", href: "#contact" };
+
+export const navSignIn: NavItem = { label: "Sign in", href: "/auth/signin" };

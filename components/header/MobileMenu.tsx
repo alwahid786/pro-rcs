@@ -1,6 +1,6 @@
 "use client";
 
-import { navCta, navItems } from "@/components/header/nav-data";
+import { navCta, navItems, navSignIn } from "@/components/header/nav-data";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import ScrollLink from "@/components/ui/ScrollLink";
@@ -29,6 +29,9 @@ const MobileMenu = ({ isOpen, onClose }: MobileMenuProps) => {
           </li>
         ))}
         <li className="pt-3 pb-2">
+          <a href={navSignIn.href} className="mb-3 block py-3 text-center font-sans text-[15px] font-semibold text-primary">
+            {navSignIn.label}
+          </a>
           <Button href={navCta.href} onClick={onClose} className="w-full">
             {navCta.label}
           </Button>
