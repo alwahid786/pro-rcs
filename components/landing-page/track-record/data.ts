@@ -1,17 +1,26 @@
-import hashems from "@/assets/imgs/clients/logo-1.png";
-import samis from "@/assets/imgs/clients/logo-2.png";
-import sarouja from "@/assets/imgs/clients/logo-3.png";
-import draft from "@/assets/imgs/clients/logo-4.png";
-import mezaj from "@/assets/imgs/clients/logo-5.png";
-import breadShop from "@/assets/imgs/clients/logo-6.png";
-import zos from "@/assets/imgs/clients/logo-7.png";
-import shibam from "@/assets/imgs/clients/logo-8.png";
+import byrds from "@/assets/imgs/clients/byrds.webp";
+import dallah from "@/assets/imgs/clients/dallah.webp";
+import diyarAlSham from "@/assets/imgs/clients/diyar-al-sham.webp";
+import draft from "@/assets/imgs/clients/draft.webp";
+import greenland from "@/assets/imgs/clients/greenland.webp";
+import haraz from "@/assets/imgs/clients/haraz.webp";
+import hashems from "@/assets/imgs/clients/hashems.webp";
+import houseOfWings from "@/assets/imgs/clients/house-of-wings.webp";
+import mezaj from "@/assets/imgs/clients/mezaj.webp";
+import samis from "@/assets/imgs/clients/samis.webp";
+import sarouja from "@/assets/imgs/clients/sarouja.webp";
+import shaghaf from "@/assets/imgs/clients/shaghaf.webp";
+import shibam from "@/assets/imgs/clients/shibam.webp";
+import somerset from "@/assets/imgs/clients/somerset.webp";
+import timHortons from "@/assets/imgs/clients/tim-hortons.webp";
+import breadShop from "@/assets/imgs/clients/bread-shop.svg";
+import stackItNyc from "@/assets/imgs/clients/stack-it-nyc.svg";
+import zos from "@/assets/imgs/clients/zos.svg";
 import type { StaticImageData } from "next/image";
 
 export type ClientLogo = {
   name: string;
-  // no src = placeholder slot until the logo file is added
-  src?: StaticImageData;
+  src: StaticImageData;
 };
 
 export type TrackRecordStat = {
@@ -36,19 +45,19 @@ export const clientLogos: ClientLogo[] = [
   { name: "Hashem's", src: hashems },
   { name: "Samis Shawarma", src: samis },
   { name: "Sarouja", src: sarouja },
-  { name: "Tim Hortons Montreal" },
-  { name: "Byrd's Hot Chicken" },
-  { name: "Zo's", src: zos },
+  { name: "Tim Hortons Montreal", src: timHortons },
+  { name: "Byrd's Hot Chicken", src: byrds },
+  { name: "Zo's Good Burger", src: zos },
   { name: "Shibam Coffee", src: shibam },
-  { name: "Haraz Coffee House" },
-  { name: "House of Wings" },
+  { name: "Haraz Coffee House", src: haraz },
+  { name: "House of Wings", src: houseOfWings },
   { name: "Draft Café", src: draft },
   { name: "Mezaj Coffee", src: mezaj },
-  { name: "Dallah" },
-  { name: "Stack It NYC" },
+  { name: "Dallah", src: dallah },
+  { name: "Stack It NYC", src: stackItNyc },
   { name: "The Bread Shop", src: breadShop },
-  { name: "Shaghaf" },
-  { name: "Greenland Market" },
-  { name: "China Town in Somerset Collection" },
-  { name: "Al Bait" },
+  { name: "Shaghaf", src: shaghaf },
+  { name: "Greenland Market", src: greenland },
+  { name: "China Town in Somerset Collection", src: somerset },
+  { name: "Diyar Al Sham", src: diyarAlSham },
 ];

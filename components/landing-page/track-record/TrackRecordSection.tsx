@@ -28,11 +28,7 @@ const TrackRecordSection = () => {
         <ul className="grid grid-cols-3 overflow-hidden rounded-2xl border border-border sm:grid-cols-4 lg:grid-cols-6" aria-label="Clients">
           {clientLogos.map((logo) => (
             <li key={logo.name} className="-mt-px -ml-px flex h-24 items-center justify-center border-t border-l border-border bg-white p-4 sm:h-28">
-              {logo.src ? (
-                <Image src={logo.src} alt={logo.name} className="max-h-14 w-auto object-contain" />
-              ) : (
-                <span className="text-center font-sans text-[11px] font-medium text-text-secondary/70">{logo.name}</span>
-              )}
+              <Image src={logo.src} alt={logo.name} sizes="120px" className="max-h-14 w-auto max-w-full object-contain" />
             </li>
           ))}
         </ul>
