@@ -3,6 +3,8 @@ import { footerContent, footerLinks } from "@/components/footer/footer-data";
 import Image from "next/image";
 import ScrollLink from "@/components/ui/ScrollLink";
 
+const linkClass = "font-sans text-xs text-white/60 transition-colors hover:text-white";
+
 const Footer = () => {
   return (
     <footer className="bg-ink">
@@ -16,9 +18,15 @@ const Footer = () => {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {footerLinks.map((link) => (
               <li key={link.label}>
-                <ScrollLink href={link.href} className="font-sans text-xs text-white/60 transition-colors hover:text-white">
-                  {link.label}
-                </ScrollLink>
+                {link.href.startsWith("#") ? (
+                  <ScrollLink href={link.href} className={linkClass}>
+                    {link.label}
+                  </ScrollLink>
+                ) : (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    {link.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

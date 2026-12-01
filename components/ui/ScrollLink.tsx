@@ -13,6 +13,8 @@ type ScrollLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 const ScrollLink = ({ href, onClick, children, ...props }: ScrollLinkProps) => {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
+    // only in-page links; anything else navigates normally
+    if (!href.startsWith("#")) return;
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     event.preventDefault();
