@@ -29,10 +29,12 @@ type ButtonAsLinkProps = ButtonBaseProps &
 type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-ink hover:bg-primary-dark",
-  secondary: "bg-ink text-white hover:bg-ink/85",
+  // saffron glow + a light sweep across the button on hover
+  primary:
+    "bg-primary text-ink hover:bg-primary-dark hover:shadow-[0_10px_28px_-10px_var(--primary)] before:pointer-events-none before:absolute before:-z-10 before:inset-y-0 before:-left-full before:w-1/2 before:-skew-x-12 before:bg-linear-to-r before:from-transparent before:via-white/45 before:to-transparent before:transition-[left] before:duration-700 before:ease-out hover:before:left-[150%] motion-reduce:before:hidden",
+  secondary: "bg-ink text-white hover:bg-ink/85 hover:shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)]",
   // thin outline for dark sections
-  outline: "border border-white/25 text-white hover:border-white/60",
+  outline: "border border-white/25 text-white hover:border-white/60 hover:bg-white/5",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -42,7 +44,11 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 const baseClasses =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-sans font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60";
+  "relative isolate inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full font-sans font-semibold " +
+  // lift on hover, press down on click
+  "transition-[color,background-color,border-color,box-shadow,translate,scale] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] " +
+  "motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 " +
+  "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-60";
 
 const Button = (props: ButtonProps) => {
   const { children, icon, iconPosition = "right", className, variant = "primary", size = "md", href, ...rest } = props;

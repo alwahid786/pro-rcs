@@ -1,5 +1,6 @@
 import { readinessReport, type ReadinessStatus } from "./data";
 import { cn } from "@/lib/utils";
+import { ScoreRing, Stagger } from "@/components/ui/motion";
 
 const STATUS_STYLES: Record<ReadinessStatus, { label: string; className: string }> = {
   ready: { label: "✓ Ready", className: "bg-ink text-white" },
@@ -24,28 +25,11 @@ const ReadinessCard = () => {
         </div>
 
         <div className="relative size-14 shrink-0" role="img" aria-label={`Readiness score ${score} out of 100`}>
-          <svg viewBox="0 0 56 56" className="size-full -rotate-90">
-            <circle cx="28" cy="28" r={RADIUS} fill="none" stroke="var(--cream)" strokeWidth="5" />
-            <circle
-              cx="28"
-              cy="28"
-              r={RADIUS}
-              fill="none"
-              stroke="var(--primary)"
-              strokeWidth="5"
-              strokeLinecap="round"
-              strokeDasharray={CIRCUMFERENCE}
-              strokeDashoffset={CIRCUMFERENCE * (1 - score / 100)}
-            />
-          </svg>
-          <span className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-            <span className="font-display text-lg font-extrabold text-ink">{score}</span>
-            <span className="font-sans text-[8px] text-text-secondary">/ 100</span>
-          </span>
+          <ScoreRing score={score} radius={RADIUS} circumference={CIRCUMFERENCE} />
         </div>
       </header>
 
-      <ul className="divide-y divide-border border-y border-border">
+      <Stagger as="ul" className="divide-y divide-border border-y border-border" delay={0.7} step={0.07} y={8}>
         {rows.map((row) => {
           const status = STATUS_STYLES[row.status];
           return (
@@ -55,7 +39,7 @@ const ReadinessCard = () => {
             </li>
           );
         })}
-      </ul>
+      </Stagger>
 
       <footer className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-ink px-4 py-3">
         <span className="font-sans text-[13px] font-semibold text-white">{footer.text}</span>

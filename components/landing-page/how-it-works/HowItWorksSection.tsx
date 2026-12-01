@@ -2,6 +2,7 @@ import HowItWorksStep from "./HowItWorksStep";
 import { howItWorksContent } from "./data";
 import Button from "@/components/ui/Button";
 import HeadingBlock from "@/components/ui/HeadingBlock";
+import { Reveal, Stagger } from "@/components/ui/motion";
 
 const HowItWorksSection = () => {
   const { badge, heading, steps, banner } = howItWorksContent;
@@ -11,13 +12,14 @@ const HowItWorksSection = () => {
       <div className="container flex flex-col gap-12">
         <HeadingBlock badge={badge} heading={heading} headingClassName="lg:max-w-[52%]" />
 
-        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <Stagger as="ol" className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" step={0.12}>
           {steps.map((step, index) => (
             <HowItWorksStep key={step.title} index={index} {...step} />
           ))}
-        </ol>
+        </Stagger>
 
         {/* QC Advanced banner */}
+        <Reveal>
         <aside className="flex flex-col gap-6 rounded-2xl bg-ink p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
           <div className="flex max-w-2xl flex-col gap-2">
             <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">{banner.eyebrow}</p>
@@ -34,6 +36,7 @@ const HowItWorksSection = () => {
             {banner.button.label}
           </Button>
         </aside>
+        </Reveal>
       </div>
     </section>
   );
