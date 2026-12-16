@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* laptop-height screens (e.g. 13" MacBook): tighten the hero so it fits in one view */
+@custom-variant short (@media (max-height: 860px));
+
 /* Black & Saffron brand */
 :root {
   --primary: #f2b233; /* saffron */

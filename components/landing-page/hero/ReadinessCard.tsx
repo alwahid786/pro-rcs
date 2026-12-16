@@ -16,7 +16,7 @@ const ReadinessCard = () => {
   const { eyebrow, title, subtitle, score, rows, footer } = readinessReport;
 
   return (
-    <article className="w-full max-w-md rounded-2xl bg-white p-5 xl:max-w-xl xl:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-6">
+    <article className="w-full max-w-md rounded-2xl bg-white p-5 xl:max-w-xl xl:p-8 lg:short:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-6">
       <header className="flex items-start justify-between gap-4 pb-4">
         <div className="min-w-0">
           <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-text-secondary">{eyebrow}</p>
@@ -33,7 +33,7 @@ const ReadinessCard = () => {
         {rows.map((row) => {
           const status = STATUS_STYLES[row.status];
           return (
-            <li key={row.label} className="flex items-center justify-between gap-3 py-3">
+            <li key={row.label} className="flex items-center justify-between gap-3 py-3 lg:short:py-2.5">
               <span className="min-w-0 truncate font-sans text-[13px] text-ink">{row.label}</span>
               <span className={cn("shrink-0 rounded-full px-2 py-0.5 font-sans text-[10px] font-semibold", status.className)}>{status.label}</span>
             </li>
@@ -41,7 +41,7 @@ const ReadinessCard = () => {
         })}
       </Stagger>
 
-      <footer className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-ink px-4 py-3">
+      <footer className="mt-4 lg:short:mt-3 flex items-center justify-between gap-3 rounded-xl bg-ink px-4 py-3">
         <span className="font-sans text-[13px] font-semibold text-white">{footer.text}</span>
         <span className="shrink-0 font-sans text-xs font-semibold text-primary">{footer.meta}</span>
       </footer>
