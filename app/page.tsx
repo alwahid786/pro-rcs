@@ -1,12 +1,12 @@
 import {
   CaseStudySection,
-  ContactSection,
+  ChallengeSection,
   FaqSection,
   Hero,
   HowItWorksSection,
+  IndustriesSection,
+  ServicesSection,
   TrackRecordSection,
-  WhatWeBuildSection,
-  WhoWeHelpSection,
 } from "@/components/landing-page";
 
 export default function Home() {
@@ -14,12 +14,12 @@ export default function Home() {
     <>
       <Hero />
       <TrackRecordSection />
-      <WhoWeHelpSection />
-      <WhatWeBuildSection />
+      <ChallengeSection />
+      <ServicesSection />
+      <IndustriesSection />
       <HowItWorksSection />
       <CaseStudySection />
       <FaqSection />
-      <ContactSection />
     </>
   );
 }

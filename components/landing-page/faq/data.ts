@@ -1,37 +1,38 @@
+import type { MulticolorHeading } from "@/components/ui/Heading";
+
 export type FaqItem = {
   question: string;
   answer: string;
 };
 
-// Answers are drafts (the design only shows questions) confirm with the client.
 export const faqSectionContent = {
   badge: "Straight answers",
-  heading: "Questions owners ask before franchising.",
+  heading: { prefix: "Questions owners ask", highlight: "before", suffix: "franchising." } satisfies MulticolorHeading,
   items: [
     {
       question: "How do I know if my restaurant is ready to franchise?",
       answer:
-        "Start with a readiness assessment. We review unit economics, how well your operations are documented, brand protection and supply then tell you plainly what's in place, what's missing, and what it takes.",
+        "Usually it means consistent profitability, a concept that doesn't depend on you personally, and demand from people who want to open one. Our readiness assessment tells you where you stand and what is missing.",
     },
     {
       question: "Do you write the FDD?",
       answer:
-        "We build everything that goes into it the franchise model, financials, manuals and operating standards and prepare the FDD and franchise agreement together with licensed franchise attorneys from our partner network.",
+        "We coordinate it. Your Franchise Disclosure Document and agreements are prepared with franchise attorneys in our network, and we supply the operational and financial inputs they need.",
     },
     {
       question: "Do you only work with franchise brands?",
       answer:
-        "No. Many clients are independent restaurants with one to three locations, and we help multi unit operators standardize whether or not they ever franchise.",
+        "No. We also help single and multi unit operators fix operations, menu costing and supply chain, often the groundwork before franchising.",
     },
     {
       question: "Can you help us expand internationally?",
       answer:
-        "Yes. We take U.S. brands into Canada and the GCC, and GCC brands into North America feasibility, legal setup, sourcing and site selection.",
+        "Yes. We work with brands in the United States, Canada and the GCC, including market feasibility, sourcing, legal setup and site selection.",
     },
     {
       question: "Do you stay involved after launch?",
       answer:
-        "Yes. In the Scale stage we monitor performance across your network with QC Advanced and keep refining operations, supply and strategy as you grow.",
+        "Yes. Ongoing support covers performance monitoring, quality control on QC Advanced, and continuous refinement across your network.",
     },
   ] satisfies FaqItem[],
 };

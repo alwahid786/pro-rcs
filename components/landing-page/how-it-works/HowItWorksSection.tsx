@@ -5,14 +5,14 @@ import HeadingBlock from "@/components/ui/HeadingBlock";
 import { Reveal, Stagger } from "@/components/ui/motion";
 
 const HowItWorksSection = () => {
-  const { badge, heading, steps, banner } = howItWorksContent;
+  const { badge, heading, description, steps, banner } = howItWorksContent;
 
   return (
     <section id="process" className="bg-cream py-20 sm:py-24">
       <div className="container flex flex-col gap-12">
-        <HeadingBlock badge={badge} heading={heading} headingClassName="lg:max-w-[52%]" />
+        <HeadingBlock badge={badge} heading={heading} description={description} headingClassName="max-w-[40rem]" descriptionClassName="max-w-[40rem]" />
 
-        <Stagger as="ol" className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" step={0.12}>
+        <Stagger as="ol" className="grid gap-11 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" step={0.12}>
           {steps.map((step, index) => (
             <HowItWorksStep key={step.title} index={index} {...step} />
           ))}

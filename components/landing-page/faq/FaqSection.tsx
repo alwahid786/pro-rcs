@@ -11,33 +11,33 @@ const accordionTransition = { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const }
 
 const FaqSection = () => {
   const { badge, heading, items } = faqSectionContent;
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0); // first answer open by default
 
   return (
-    <section id="faq" className="bg-cream py-20 sm:py-24">
-      <div className="container grid gap-10 lg:grid-cols-[24%_62%] lg:justify-between">
+    <section id="faq" className="bg-cream py-20 lg:py-30">
+      <div className="container grid gap-10 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
         <Stagger className="flex flex-col items-start gap-5">
           <Badge text={badge} />
-          <Heading>{heading}</Heading>
+          <Heading size="compact" multicolor={heading} className="lg:text-5xl" />
         </Stagger>
 
-        <Stagger as="ul" className="border-t border-border" step={0.06} y={16}>
+        <Stagger as="ul" className="border-t border-[#d9d7ce]" step={0.06} y={16}>
           {items.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
 
             return (
-              <li key={item.question} className="border-b border-border">
+              <li key={item.question} className="border-b border-[#d9d7ce]">
                 <h3>
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-6 py-5 text-left font-sans text-[15px] font-semibold lg:py-6 lg:text-lg xl:text-xl text-ink"
+                    className="flex min-h-17 w-full cursor-pointer items-center justify-between gap-5 py-3 text-left font-display text-[17px] leading-snug font-bold tracking-[-0.015em] text-ink sm:text-[18.5px]"
                   >
                     {item.question}
-                    <span aria-hidden className="shrink-0 text-lg font-normal transition-transform duration-300" style={{ transform: isOpen ? "rotate(45deg)" : "none" }}>
+                    <span aria-hidden className="shrink-0 font-sans text-[22px] leading-none font-medium transition-transform duration-300" style={{ transform: isOpen ? "rotate(45deg)" : "none" }}>
                       +
                     </span>
                   </button>
@@ -53,7 +53,7 @@ const FaqSection = () => {
                       transition={accordionTransition}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-2xl pb-5 font-sans text-sm leading-relaxed text-text-secondary">{item.answer}</p>
+                      <p className="max-w-[38.75rem] pb-6 font-sans text-base leading-relaxed text-text-secondary">{item.answer}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

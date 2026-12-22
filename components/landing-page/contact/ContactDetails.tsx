@@ -21,14 +21,14 @@ const ContactDetails = () => {
         const Icon = DETAIL_ICONS[detail.type];
         const content = (
           <>
-            <Icon width="16" height="16" className="shrink-0 text-primary" aria-hidden />
+            <Icon width="20" height="20" className="shrink-0 text-primary" aria-hidden />
             {detail.value}
           </>
         );
         return (
-          <li key={detail.type} className="font-sans text-sm text-white/85">
+          <li key={detail.type} className="font-sans text-base text-white/85">
             {detail.href ? (
-              <a href={detail.href} className="flex items-center gap-3 hover:text-white">
+              <a href={detail.href} className="flex items-center gap-3 transition-colors hover:text-primary">
                 {content}
               </a>
             ) : (

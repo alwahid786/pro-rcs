@@ -124,10 +124,10 @@ export const ScoreRing = ({ score, radius, circumference }: { score: number; rad
         />
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span className="font-display text-lg font-extrabold text-ink">
+        <span className="font-display text-xl font-black text-ink sm:text-[1.6875rem]">
           <CountUp value={String(score)} />
         </span>
-        <span className="font-sans text-[8px] text-text-secondary">/ 100</span>
+        <span className="mt-0.5 font-sans text-[10px] text-text-secondary sm:text-xs">/ 100</span>
       </span>
     </>
   );

@@ -2,11 +2,13 @@
 
 import logo from "@/assets/imgs/logo-mark-light.png";
 import MobileMenu from "@/components/header/MobileMenu";
+import NavDropdown from "@/components/header/NavDropdown";
+import NavLink from "@/components/header/NavLink";
 import { navCta, navItems, navSignIn } from "@/components/header/nav-data";
 import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import ScrollLink from "@/components/ui/ScrollLink";
+import Link from "next/link";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,20 +23,24 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 bg-ink">
       {/* logo left · links centered · CTA right */}
-      <div className="container flex h-16 items-center justify-between gap-6 border-b border-white/10 sm:h-20 md:grid md:grid-cols-[1fr_auto_1fr]">
-        <ScrollLink href="#top" aria-label="PRO RCS home" className="shrink-0 justify-self-start">
+      <div className="container flex h-18 items-center justify-between gap-6 border-b border-white/10 md:h-21 md:grid md:grid-cols-[1fr_auto_1fr]">
+        <Link href="/" aria-label="PRO RCS home" className="shrink-0 justify-self-start">
           <Image src={logo} alt="PRO RCS" priority className="h-8 w-auto sm:h-10" />
-        </ScrollLink>
+        </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-7 lg:gap-10">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <ScrollLink href={item.href} className="font-sans text-[15px] font-medium text-white/80 transition-colors hover:text-white lg:text-base">
-                  {item.label}
-                </ScrollLink>
-              </li>
-            ))}
+          <ul className="flex items-center gap-6 lg:gap-8">
+            {navItems.map((item) => {
+              const linkProps = {
+                className: "py-2 font-sans text-[15px] font-medium text-white/80 transition-colors hover:text-primary",
+                activeClassName: "text-white shadow-[0_5px_0_-2px_var(--primary)]",
+              };
+              return (
+                <li key={item.href}>
+                  {item.children ? <NavDropdown item={{ ...item, children: item.children }} {...linkProps} /> : <NavLink item={item} {...linkProps} />}
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -42,7 +48,7 @@ const Header = () => {
           <a href={navSignIn.href} className="hidden font-sans text-[15px] font-semibold text-primary transition-colors hover:text-primary-dark sm:inline lg:text-base">
             {navSignIn.label}
           </a>
-          <Button href={navCta.href} className="hidden sm:inline-flex lg:px-7 lg:text-base">
+          <Button href={navCta.href} className="hidden min-h-11 sm:inline-flex lg:px-7 lg:text-base">
             {navCta.label}
           </Button>
           <button

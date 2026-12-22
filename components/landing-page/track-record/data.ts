@@ -30,8 +30,11 @@ export type TrackRecordStat = {
 
 export const trackRecordContent = {
   badge: "Track record",
-  heading: "Restaurant brands across three markets trust us to grow.",
-  description: "From neighborhood cafés in Dearborn to franchise locations in Montreal and Riyadh.",
+  heading: { prefix: "Restaurant brands across three markets", highlight: "trust us", suffix: "to grow." },
+  description: [
+    "From neighborhood cafés in Dearborn to franchise locations in Montreal and Riyadh.",
+    "We also support franchise growth beyond development by helping clients structure and execute their franchise sales strategy, ensuring they attract and onboard the right partners for long term success.",
+  ],
   stats: [
     { value: "20+", label: "Years in restaurant & franchise operations" },
     { value: "75+", label: "Restaurant brands served" },

@@ -3,6 +3,7 @@ import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { ContactSection } from "@/components/landing-page";
 import { MotionProvider } from "@/components/ui/motion";
 
 const archivo = Archivo({
@@ -32,7 +33,11 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col overflow-x-clip bg-background font-sans text-text">
         <MotionProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1">
+            {children}
+            {/* every page ends with the booking form, so "#contact" works everywhere */}
+            <ContactSection />
+          </main>
           <Footer />
         </MotionProvider>
       </body>

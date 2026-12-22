@@ -1,2 +1,2 @@
 export { default as CaseStudySection } from "./CaseStudySection";
-export { caseStudyContent, type CaseStudyStat } from "./data";
+export { caseStudyContent, type CaseStudy, type CaseStudyStat } from "./data";

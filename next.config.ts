@@ -1,11 +1,9 @@
 import type { NextConfig } from "next";
 
-// The site is now a single landing page — old pages point to their section.
+// Old site addresses with no page of their own point to the closest one. Temporary (307) so browsers
+// don't cache them; remove each entry when its page exists.
 const removedPages: [string, string][] = [
-  ["/about", "/"],
-  ["/services", "/#what-we-build"],
-  ["/industries", "/#who-we-help"],
-  ["/industries/:slug", "/#who-we-help"],
+  ["/industries/:slug", "/industries"],
   ["/blog", "/"],
   ["/blog/:slug", "/"],
   ["/contact", "/#contact"],
@@ -13,7 +11,7 @@ const removedPages: [string, string][] = [
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return removedPages.map(([source, destination]) => ({ source, destination, permanent: true }));
+    return removedPages.map(([source, destination]) => ({ source, destination, permanent: false }));
   },
 };
 

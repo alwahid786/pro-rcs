@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 const controlClasses =
-  "w-full rounded-lg border border-border bg-white px-3 py-2.5 font-sans text-sm text-ink outline-none transition-colors placeholder:text-text-secondary/50 focus:border-ink";
+  "min-h-12.5 w-full rounded-[10px] border border-[#cfcdc6] bg-white px-3.5 py-3 font-sans text-base text-ink outline-none transition-colors placeholder:text-text-secondary/50 focus:border-ink";
 
 type FieldWrapperProps = {
   label: string;
@@ -12,8 +12,8 @@ type FieldWrapperProps = {
 };
 
 const FieldWrapper = ({ label, htmlFor, className, children }: FieldWrapperProps) => (
-  <div className={cn("flex flex-col gap-1.5", className)}>
-    <label htmlFor={htmlFor} className="font-sans text-xs font-semibold text-ink">
+  <div className={cn("flex flex-col gap-1", className)}>
+    <label htmlFor={htmlFor} className="font-sans text-sm font-semibold text-ink">
       {label}
     </label>
     {children}

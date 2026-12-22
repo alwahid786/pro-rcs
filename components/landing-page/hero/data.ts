@@ -8,12 +8,13 @@ export type ReadinessRow = {
 export const heroContent = {
   badge: "Franchise development · U.S. · Canada · GCC",
   heading: {
-    prefix: "Your restaurant works. We make it",
-    highlight: "franchisable.",
+    prefix: "We Help Restaurant Businesses Scale with Strong Systems, Franchise Models, and",
+    highlight: "Optimized Supply Chains",
   },
-  description: "RCS turns proven restaurant concepts into franchise systems so location #20 runs exactly like location #1.",
-  primaryButton: { label: "Check if you're franchise ready →", href: "#contact" },
-  secondaryButton: { label: "How it works", href: "#process" },
+  description:
+    "From startup to multi-location growth, we build the structure, processes, and partnerships that keep your operations efficient, compliant, and profitable.",
+  primaryButton: { label: "Book a Consultation", href: "#contact" },
+  secondaryButton: { label: "Get a Quote", href: "#contact" },
 };
 
 export const readinessReport = {
