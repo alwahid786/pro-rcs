@@ -15,7 +15,11 @@ export const contactSectionContent = {
   details: [
     { type: "phone", value: "313-960-0888", href: "tel:+13139600888" },
     { type: "email", value: "info@prorcs.com", href: "mailto:info@prorcs.com" },
-    { type: "address", value: "330 Town Center Dr, Suite 535, Dearborn, MI 48126" },
+    {
+      type: "address",
+      value: "330 Town Center Dr, Suite 535, Dearborn, MI 48126",
+      href: "https://www.google.com/maps/search/?api=1&query=330+Town+Center+Dr+Suite+535+Dearborn+MI+48126",
+    },
   ] satisfies ContactDetail[],
   form: {
     fullName: "Full name",
@@ -25,8 +29,7 @@ export const contactSectionContent = {
     locations: { label: "Locations today", options: ["1", "2 to 3", "4 to 10", "10+"] },
     market: { label: "Where do you want to grow?", options: ["United States", "Canada", "GCC", "More than one market"] },
     message: "What are you trying to solve?",
-    consultation: "Book a Consultation",
-    quote: "Get a Quote",
+    submit: "Send Request",
     submitting: "Sending…",
   },
 };

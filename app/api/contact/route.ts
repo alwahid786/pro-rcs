@@ -23,8 +23,6 @@ export async function POST(request: Request) {
     const locations = clean(body.locations, 40);
     const market = clean(body.market, 60);
     const message = clean(body.message, 5000);
-    // which button was pressed: "Book a Consultation" or "Get a Quote"
-    const requestType: ContactFormEmailData["requestType"] = body.requestType === "quote" ? "quote" : "consultation";
 
     if (!fullName || !email || !message) {
       return NextResponse.json({ message: "Name, email, and what you're trying to solve are required." }, { status: 400 });
@@ -57,7 +55,7 @@ export async function POST(request: Request) {
       },
     });
 
-    const emailData: ContactFormEmailData = { requestType, fullName, brand, email, phone, locations, market, message };
+    const emailData: ContactFormEmailData = { fullName, brand, email, phone, locations, market, message };
 
     await transporter.sendMail({
       from: fromEmail,

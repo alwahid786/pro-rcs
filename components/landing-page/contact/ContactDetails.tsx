@@ -28,7 +28,11 @@ const ContactDetails = () => {
         return (
           <li key={detail.type} className="font-sans text-base text-white/85">
             {detail.href ? (
-              <a href={detail.href} className="flex items-center gap-3 transition-colors hover:text-primary">
+              <a
+                href={detail.href}
+                // the map opens in a new tab; phone and email links open their apps
+                {...(detail.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                className="flex items-center gap-3 transition-colors hover:text-primary">
                 {content}
               </a>
             ) : (

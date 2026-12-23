@@ -1,12 +1,4 @@
-export type ContactRequestType = "consultation" | "quote";
-
-export const REQUEST_TYPE_LABELS: Record<ContactRequestType, string> = {
-  consultation: "consultation request",
-  quote: "quote request",
-};
-
 export type ContactFormEmailData = {
-  requestType: ContactRequestType;
   fullName: string;
   brand?: string;
   email: string;
@@ -31,12 +23,12 @@ const getRows = (data: ContactFormEmailData): [string, string][] => [
   ["Wants to grow in", data.market || NOT_PROVIDED],
 ];
 
-export const buildContactFormEmailSubject = ({ requestType, fullName, brand }: ContactFormEmailData) =>
-  `New ${REQUEST_TYPE_LABELS[requestType]} from ${fullName}${brand ? ` (${brand})` : ""}`;
+export const buildContactFormEmailSubject = ({ fullName, brand }: ContactFormEmailData) =>
+  `New request from ${fullName}${brand ? ` (${brand})` : ""}`;
 
 export const buildContactFormEmailText = (data: ContactFormEmailData) =>
   [
-    `New ${REQUEST_TYPE_LABELS[data.requestType]} for PRO RCS`,
+    `New request for PRO RCS`,
     "",
     ...getRows(data).map(([label, value]) => `${label}: ${value}`),
     "",
@@ -63,7 +55,7 @@ export const buildContactFormEmailHtml = (data: ContactFormEmailData) => {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>New ${REQUEST_TYPE_LABELS[data.requestType]}</title>
+    <title>New request</title>
   </head>
   <body style="margin:0;padding:0;background-color:#f3f2ed;font-family:Arial,Helvetica,sans-serif;color:#111111;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f3f2ed;padding:32px 16px;">
@@ -73,7 +65,7 @@ export const buildContactFormEmailHtml = (data: ContactFormEmailData) => {
             <tr>
               <td style="background-color:#111111;padding:28px 32px;">
                 <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#f2b233;font-weight:700;">PRO RCS</p>
-                <h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:800;color:#ffffff;">New ${REQUEST_TYPE_LABELS[data.requestType]}</h1>
+                <h1 style="margin:0;font-size:24px;line-height:1.25;font-weight:800;color:#ffffff;">New request</h1>
                 <p style="margin:10px 0 0;font-size:13px;color:rgba(255,255,255,0.7);">Submitted ${escapeHtml(submittedAt)}</p>
               </td>
             </tr>
