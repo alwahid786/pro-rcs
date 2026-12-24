@@ -2,6 +2,7 @@ import { industriesContent } from "./data";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import Button from "@/components/ui/Button";
 import HeadingBlock from "@/components/ui/HeadingBlock";
+import LineIcon from "@/components/ui/LineIcon";
 import { Reveal, Stagger } from "@/components/ui/motion";
 import StickyCenter from "@/components/ui/StickyCenter";
 
@@ -20,9 +21,13 @@ const IndustriesSection = () => {
           <Stagger as="ul" className="border-b border-white/15" step={0.08} y={16}>
             {industries.map((industry) => (
               <li key={industry.id} id={industry.id} className="group grid gap-x-8 gap-y-3 border-t border-white/15 py-6 sm:grid-cols-[1fr_2fr] sm:py-8">
-                <h3 className="font-display text-xl leading-tight font-extrabold tracking-[-0.03em] text-white transition-colors duration-300 group-hover:text-primary group-data-targeted:text-primary sm:text-[1.4375rem]">
-                  {industry.title}
-                </h3>
+                <div>
+                  {/* same icon as on the Industries page */}
+                  <LineIcon name={industry.icon} className="mb-4 size-11 rounded-xl p-2.5" />
+                  <h3 className="font-display text-xl leading-tight font-extrabold tracking-[-0.03em] text-white transition-colors duration-300 group-hover:text-primary group-data-targeted:text-primary sm:text-[1.4375rem]">
+                    {industry.title}
+                  </h3>
+                </div>
                 <p className="font-sans text-[15px] leading-relaxed text-white/70">{industry.description}</p>
               </li>
             ))}

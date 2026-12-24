@@ -41,6 +41,28 @@ const ICONS = {
   utensils: <path d="M7 3v7a2.5 2.5 0 0 1-5 0V3M4.5 3v18M18 21V3c-3 1-4 5-4 10h4" />,
   burger: <path d="M4 10a8 6 0 0 1 16 0zM3 13.5h18M4 17h16v1a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" />,
   cup: <path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10.5h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M12.5 3v2.5" />,
+  search: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M20 20l-4.8-4.8" />
+    </>
+  ),
+  clipboard: <path d="M9 3.5h6v3H9zM9 5H6v16h12V5h-3M9 13.5l2 2 4-4" />,
+  layers: <path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5" />,
+  trending: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
+  target: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type LineIconName = keyof typeof ICONS;

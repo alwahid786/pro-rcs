@@ -1,8 +1,9 @@
 import type { MulticolorHeading } from "@/components/ui/Heading";
+import type { LineIconName } from "@/components/ui/LineIcon";
 import { industriesContent } from "@/components/landing-page/industries/data";
 import { trackRecordContent } from "@/components/landing-page/track-record/data";
 
-export type TitledText = { title: string; paragraphs: string[] };
+export type TitledText = { title: string; paragraphs: string[]; icon?: LineIconName };
 
 export const aboutPageHero = {
   badge: "About PRO RCS",
@@ -36,12 +37,14 @@ export const missionContent = {
   heading: { prefix: "Mission and", highlight: "Vision" } satisfies MulticolorHeading,
   items: [
     {
+      icon: "target",
       title: "Mission",
       paragraphs: [
         "We believe every restaurant and franchise has the potential to thrive. Our mission is to empower our clients to achieve lasting success through innovative strategies in franchise and business development, operational excellence, and supply chain management. By leveraging deep industry expertise and data driven insights, we help restaurants strengthen their foundations, scale effectively, and reach their full potential.",
       ],
     },
     {
+      icon: "eye",
       title: "Vision",
       paragraphs: [
         "To become the nation's leading restaurant consulting firm, recognized for our unwavering commitment to helping franchises and independent restaurants grow strategically and sustainably.",
@@ -49,6 +52,7 @@ export const missionContent = {
       ],
     },
     {
+      icon: "people",
       title: "How We Can Help",
       paragraphs: [
         "At PRO RCS, we understand that every brand and concept is unique. That's why we tailor our franchise development and business growth strategies to meet each client's specific goals. Whether you're launching your first franchise location or expanding into new markets, our team provides end to end support to help you grow with confidence and scale successfully.",

@@ -2,6 +2,7 @@
 
 import { servicesContent, type ServiceContent } from "./data";
 import Heading from "@/components/ui/Heading";
+import LineIcon from "@/components/ui/LineIcon";
 import { EASE_OUT } from "@/components/ui/motion";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
@@ -10,15 +11,14 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
-const ServicePanel = ({ service, index }: { service: ServiceContent; index: number }) => (
+const ServicePanel = ({ service }: { service: ServiceContent }) => (
   <>
     <div className="flex items-start justify-between gap-6">
       <Heading as="h3" size="compact" className="text-[1.75rem] leading-[1.1] sm:text-[2.125rem] lg:text-[2.125rem]">
         {service.title}
       </Heading>
-      <span aria-hidden className="font-display text-5xl leading-[0.9] font-extrabold text-primary sm:text-[4rem]">
-        {number(index)}
-      </span>
+      {/* same icon as on the Services page */}
+      <LineIcon name={service.icon} className="size-14 rounded-2xl p-3.5 sm:size-16 sm:rounded-[18px] sm:p-4" />
     </div>
     <p className="mt-3 max-w-[35rem] font-sans text-base leading-relaxed text-text-secondary">{service.summary}</p>
     <ul className="mt-7 grid gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -107,9 +107,9 @@ const ServicesTabs = () => {
 
       <div id="service-panel" role="tabpanel" aria-labelledby={service.id} className="grid bg-cream px-6 py-8 sm:px-12 sm:py-11 lg:min-h-[26.25rem]">
         {/* every service rendered invisibly in the same cell: the panel takes the tallest one's height, so nothing below jumps when tabs change */}
-        {services.map((item, index) => (
+        {services.map((item) => (
           <div key={item.id} aria-hidden className="invisible [grid-area:1/1]">
-            <ServicePanel service={item} index={index} />
+            <ServicePanel service={item} />
           </div>
         ))}
         <AnimatePresence mode="wait" initial={false}>
@@ -121,7 +121,7 @@ const ServicesTabs = () => {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: EASE_OUT }}
           >
-            <ServicePanel service={service} index={active} />
+            <ServicePanel service={service} />
           </motion.div>
         </AnimatePresence>
       </div>

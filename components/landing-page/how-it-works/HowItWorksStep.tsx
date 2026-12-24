@@ -1,15 +1,13 @@
 import { howItWorksContent, type HowItWorksStepContent } from "./data";
 import Heading from "@/components/ui/Heading";
+import LineIcon from "@/components/ui/LineIcon";
 
-type HowItWorksStepProps = HowItWorksStepContent & {
-  index: number;
-};
-
-const HowItWorksStep = ({ index, title, description, deliverable }: HowItWorksStepProps) => {
+const HowItWorksStep = ({ icon, title, description, deliverable }: HowItWorksStepContent) => {
   return (
     <li className="flex flex-col">
       <div className="flex items-center" aria-hidden>
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-display text-[15px] font-extrabold text-ink">{index + 1}</span>
+        {/* the icon replaces the step number; the line still reads left to right */}
+        <LineIcon name={icon} className="size-11 rounded-xl p-2.5" />
         <span className="h-[3px] flex-1 bg-ink" />
       </div>
       <Heading as="h3" size="card" className="mt-3.5 text-2xl leading-[1.3] sm:text-[1.625rem]">

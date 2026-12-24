@@ -13,8 +13,8 @@ const HowItWorksSection = () => {
         <HeadingBlock badge={badge} heading={heading} description={description} headingClassName="max-w-[40rem]" descriptionClassName="max-w-[40rem]" />
 
         <Stagger as="ol" className="grid gap-11 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" step={0.12}>
-          {steps.map((step, index) => (
-            <HowItWorksStep key={step.title} index={index} {...step} />
+          {steps.map((step) => (
+            <HowItWorksStep key={step.title} {...step} />
           ))}
         </Stagger>
 
