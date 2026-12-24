@@ -22,6 +22,7 @@ export async function POST(request: Request) {
     const phone = clean(body.phone, 40);
     const locations = clean(body.locations, 40);
     const market = clean(body.market, 60);
+    const services = clean(body.services, 80);
     const message = clean(body.message, 5000);
 
     if (!fullName || !email || !message) {
@@ -55,7 +56,7 @@ export async function POST(request: Request) {
       },
     });
 
-    const emailData: ContactFormEmailData = { fullName, brand, email, phone, locations, market, message };
+    const emailData: ContactFormEmailData = { fullName, brand, email, phone, locations, market, services, message };
 
     await transporter.sendMail({
       from: fromEmail,

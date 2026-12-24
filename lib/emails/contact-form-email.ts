@@ -5,6 +5,7 @@ export type ContactFormEmailData = {
   phone?: string;
   locations?: string;
   market?: string;
+  services?: string;
   message: string;
 };
 
@@ -21,6 +22,7 @@ const getRows = (data: ContactFormEmailData): [string, string][] => [
   ["Phone", data.phone || NOT_PROVIDED],
   ["Locations today", data.locations || NOT_PROVIDED],
   ["Wants to grow in", data.market || NOT_PROVIDED],
+  ["Services needed", data.services || NOT_PROVIDED],
 ];
 
 export const buildContactFormEmailSubject = ({ fullName, brand }: ContactFormEmailData) =>

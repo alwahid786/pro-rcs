@@ -8,7 +8,7 @@ import { type FormEvent, useState } from "react";
 
 type Status = { type: "success" | "error"; message: string } | null;
 
-const FIELD_NAMES = ["fullName", "brand", "email", "phone", "locations", "market", "message"] as const;
+const FIELD_NAMES = ["fullName", "brand", "email", "phone", "locations", "market", "services", "message"] as const;
 
 const ContactForm = () => {
   const { form } = contactSectionContent;
@@ -48,8 +48,12 @@ const ContactForm = () => {
       <TextField label={form.brand} name="brand" autoComplete="organization" />
       <TextField label={form.email} name="email" type="email" autoComplete="email" required />
       <TextField label={form.phone} name="phone" type="tel" autoComplete="tel" />
-      <SelectField label={form.locations.label} name="locations" options={form.locations.options} />
-      <SelectField label={form.market.label} name="market" options={form.market.options} />
+      {/* the two short dropdowns share the left column, services gets the right */}
+      <div className="grid grid-cols-[1fr_1.8fr] gap-x-4.5">
+        <SelectField label={form.locations.label} name="locations" options={form.locations.options} />
+        <SelectField label={form.market.label} name="market" options={form.market.options} />
+      </div>
+      <SelectField label={form.services.label} name="services" options={form.services.options} />
       <TextareaField label={form.message} name="message" className="sm:col-span-2" required />
 
       <Button type="submit" size="lg" disabled={submitting} className="min-h-14 w-full sm:col-span-2">

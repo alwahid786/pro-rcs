@@ -1,4 +1,5 @@
 import type { MulticolorHeading } from "@/components/ui/Heading";
+import { servicesContent } from "@/components/landing-page/services/data";
 
 export type ContactDetailType = "phone" | "email" | "address";
 
@@ -28,6 +29,7 @@ export const contactSectionContent = {
     phone: "Phone",
     locations: { label: "Locations today", options: ["1", "2 to 3", "4 to 10", "10+"] },
     market: { label: "Where do you want to grow?", options: ["United States", "Canada", "GCC", "More than one market"] },
+    services: { label: "Services you need", options: servicesContent.services.map(({ title }) => title) },
     message: "What are you trying to solve?",
     submit: "Send Request",
     submitting: "Sending…",
